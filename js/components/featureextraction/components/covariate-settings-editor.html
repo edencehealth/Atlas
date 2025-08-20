@@ -7,8 +7,10 @@
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.gender', 'Gender')"></th>
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.age', 'Age')"></th>
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.ageGroups', 'Age Groups')"></th>
+                    <!-- ko if: $component.isRaceEthnicityEnabled -->
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.race', 'Race')"></th>
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.ethnicity', 'Ethnicity')"></th>
+                    <!-- /ko -->
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.indexYear', 'Index Year')"></th>
                     <th data-bind="text: ko.i18n('components.featureextraction.covariateSettingsEditor.indexMonth', 'Index Month')"></th>
                     <th data-bind="html: ko.i18n('components.featureextraction.covariateSettingsEditor.priorObservationTime', 'Prior<br/>Observation Time')"></th>
@@ -23,8 +25,10 @@
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsGender" /></td>
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsAge" /></td>
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsAgeGroup" /></td>
+                    <!-- ko if: $component.isRaceEthnicityEnabled -->
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsRace" /></td>
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsEthnicity" /></td>
+                    <!-- /ko -->
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsIndexYear" /></td>
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsIndexMonth" /></td>
                     <td><input type="checkbox" data-bind="checked: $component.covariateSettings.DemographicsPriorObservationTime" /></td>

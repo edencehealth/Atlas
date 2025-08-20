@@ -23,6 +23,8 @@ define([
                 return this.getWindowLabel(this.covariateSettings.longTermStartDays());
             });
             this.isEditPermitted = params.isEditPermitted;
+            
+            this.isRaceEthnicityEnabled = config.features && config.features.enableRaceEthnicity !== false;
     
             this.mediumTermLabel = ko.pureComputed(() => {
                 return this.getWindowLabel(this.covariateSettings.mediumTermStartDays());

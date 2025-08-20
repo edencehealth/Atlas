@@ -137,5 +137,10 @@ define([], function () {
 	configLocal.enableTaggingSection = ("${ATLAS_ENABLE_TAGGING_SECTION}" === "true");
 	configLocal.refreshTokenThreshold = 1000 * 60 * parseInt("${ATLAS_REFRESH_TOKEN_THRESHOLD}");
 
+	configLocal.features = {
+		locationDistance: false,
+		enableRaceEthnicity: ("${ATLAS_ENABLE_RACE_ETHNICITY}" !== "false")
+	};
+
 	return configLocal;
 });

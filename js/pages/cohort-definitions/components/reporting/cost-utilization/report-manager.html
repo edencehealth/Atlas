@@ -115,7 +115,7 @@
 			</div>
 			<div class="panel-body">
 				<div class="row">
-					<div class="col-xs-4">
+					<div data-bind="css: $component.isRaceEthnicityEnabled ? 'col-xs-4' : 'col-xs-4 col-xs-offset-4'">
 						<div class="chartContainer" data-bind="css: classes('chartContainer')">
 							<button title="PNG" data-bind="css: classes('export-button'), click: $component.export">PNG</button>
 							<button title="SVG" data-bind="css: classes('exportSvg-button'), click: $component.exportSvg">SVG</button>
@@ -125,6 +125,7 @@
 							<span data-bind="text: ko.i18n('cohortDefinitions.costUtilization.reportManager.reportManagerText_9', 'Gender')"></span>
 						</div>
 					</div>
+					<!-- ko if: $component.isRaceEthnicityEnabled -->
 					<div class="col-xs-4">
 						<div class="chartContainer" data-bind="css: classes('chartContainer')">
 							<button title="PNG" data-bind="css: classes('export-button'), click: $component.export">PNG</button>
@@ -145,6 +146,7 @@
 							<span data-bind="text: ko.i18n('cohortDefinitions.costUtilization.reportManager.reportManagerText_11', 'Ethnicity')"></span>
 						</div>
 					</div>
+					<!-- /ko -->
 				</div>
 			</div>
 		</div>

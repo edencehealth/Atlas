@@ -128,6 +128,7 @@ define(function () {
   // todo: move "userAuthenticationEnabled", "plpResultsEnabled", etc into the object
   appConfig.features = {
     locationDistance: false,
+    enableRaceEthnicity: true,
   };
 
   appConfig.externalLibraries = [];

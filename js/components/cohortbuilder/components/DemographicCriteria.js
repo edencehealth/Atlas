@@ -7,13 +7,17 @@ define([
   "text!./DemographicCriteriaTemplate.html",
   "../const",
   "./ConceptSetSelector",
-], function (ko, options, Range, utils, ConceptSetSelection, template, constants, ) {
+  "appConfig",
+], function (ko, options, Range, utils, ConceptSetSelection, template, constants, ConceptSetSelector, config) {
   function DemographicCriteriaViewModel(params) {
     var self = this;
     self.expression = ko.utils.unwrapObservable(params.expression);
     self.Criteria = ko.utils.unwrapObservable(params.criteria);
     self.options = options;
     self.formatOption = utils.formatDropDownOption;
+    
+    self.isRaceEthnicityEnabled = config.features && config.features.enableRaceEthnicity !== false;
+    
     self.addActions = [
       {
         ...constants.demographicAttributes.addAge,
@@ -62,39 +66,45 @@ define([
             );
         },
       },
-      {
-        ...constants.demographicAttributes.addRace,
-        selected: false,
-        action: function () {
-          if (self.Criteria.Race() == null)
-            self.Criteria.Race(ko.observableArray());
-        },
-      },
-      {
-        ...constants.demographicAttributes.addRaceCS,
-        selected: false,
-        action: function () {
-          if (self.Criteria.RaceCS() == null)
-            self.Criteria.RaceCS(new ConceptSetSelection({}, self.expression.ConceptSets));
-        },
-      },
-      {
-        ...constants.demographicAttributes.addEthnicity,
-        selected: false,
-        action: function () {
-          if (self.Criteria.Ethnicity() == null)
-            self.Criteria.Ethnicity(ko.observableArray());
-        },
-      },
-      {
-        ...constants.demographicAttributes.addEthnicityCS,
-        selected: false,
-        action: function () {
-          if (self.Criteria.EthnicityCS() == null)
-            self.Criteria.EthnicityCS(new ConceptSetSelection({}, self.expression.ConceptSets));
-        },
-      },
     ];
+
+    // Only add race/ethnicity actions if enabled
+    if (self.isRaceEthnicityEnabled) {
+      self.addActions.push(
+        {
+          ...constants.demographicAttributes.addRace,
+          selected: false,
+          action: function () {
+            if (self.Criteria.Race() == null)
+              self.Criteria.Race(ko.observableArray());
+          },
+        },
+        {
+          ...constants.demographicAttributes.addRaceCS,
+          selected: false,
+          action: function () {
+            if (self.Criteria.RaceCS() == null)
+              self.Criteria.RaceCS(new ConceptSetSelection({}, self.expression.ConceptSets));
+          },
+        },
+        {
+          ...constants.demographicAttributes.addEthnicity,
+          selected: false,
+          action: function () {
+            if (self.Criteria.Ethnicity() == null)
+              self.Criteria.Ethnicity(ko.observableArray());
+          },
+        },
+        {
+          ...constants.demographicAttributes.addEthnicityCS,
+          selected: false,
+          action: function () {
+            if (self.Criteria.EthnicityCS() == null)
+              self.Criteria.EthnicityCS(new ConceptSetSelection({}, self.expression.ConceptSets));
+          },
+        }
+      );
+    }
 
     self.removeCriterion = function (propertyName) {
       self.Criteria[propertyName](null);

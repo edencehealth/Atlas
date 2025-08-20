@@ -10,6 +10,7 @@ define([
 	'components/heading',
 	'components/charts/histogram',
 	'components/charts/donut',
+	'appConfig',
 	'less!./person.less',
 ], function (
 	ko,
@@ -19,12 +20,14 @@ define([
     commonUtils,
 	ChartUtils,
 	Report,
-	Component
+	Component,
+	config
 ) {
 	class Person extends Report {
 		constructor(params) {
 			super(params);
 			this.name = 'Person';
+			this.isRaceEthnicityEnabled = config.features && config.features.enableRaceEthnicity !== false;
 			this.yearHistogramData = ko.observable();
 			this.genderData = ko.observable();
 			this.raceData = ko.observable();
@@ -62,8 +65,11 @@ define([
 			}
 
 			this.genderData(ChartUtils.mapConceptData(data.gender));
-			this.raceData(ChartUtils.mapConceptData(data.race));
-			this.ethnicityData(ChartUtils.mapConceptData(data.ethnicity));
+			
+			if (this.isRaceEthnicityEnabled) {
+				this.raceData(ChartUtils.mapConceptData(data.race));
+				this.ethnicityData(ChartUtils.mapConceptData(data.ethnicity));
+			}
 
 		}
 	}
