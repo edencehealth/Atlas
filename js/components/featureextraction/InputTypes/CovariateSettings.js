@@ -1,10 +1,13 @@
 define([
     'knockout', 
     'services/analysis/RLangClass',
-    'databindings'
+    'databindings',
+    'appConfig'
 ], function (
     ko,
-    RLangClass
+    RLangClass,
+    databindings,
+    config
 ) {
     class CovariateSettings extends RLangClass {
         constructor(data = {}) {
@@ -13,8 +16,14 @@ define([
             this.DemographicsGender = ko.observable(data.DemographicsGender === 0 ? false : data.DemographicsGender || false);
             this.DemographicsAge = ko.observable(data.DemographicsAge === 0 ? false : data.DemographicsAge || false);
             this.DemographicsAgeGroup = ko.observable(data.DemographicsAgeGroup === 0 ? false : data.DemographicsAgeGroup || false);
-            this.DemographicsRace = ko.observable(data.DemographicsRace === 0 ? false : data.DemographicsRace || false);
-            this.DemographicsEthnicity = ko.observable(data.DemographicsEthnicity === 0 ? false : data.DemographicsEthnicity || false);
+            
+            if (config.features && config.features.enableRaceEthnicity !== false) {
+                this.DemographicsRace = ko.observable(data.DemographicsRace === 0 ? false : data.DemographicsRace || false);
+                this.DemographicsEthnicity = ko.observable(data.DemographicsEthnicity === 0 ? false : data.DemographicsEthnicity || false);
+            } else {
+                this.DemographicsRace = ko.observable(false);
+                this.DemographicsEthnicity = ko.observable(false);
+            }
             this.DemographicsIndexYear = ko.observable(data.DemographicsIndexYear === 0 ? false : data.DemographicsIndexYear || false);
             this.DemographicsIndexMonth = ko.observable(data.DemographicsIndexMonth === 0 ? false : data.DemographicsIndexMonth || false);
             this.DemographicsPriorObservationTime = ko.observable(data.DemographicsPriorObservationTime === 0 ? false : data.DemographicsPriorObservationTime || false);

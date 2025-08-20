@@ -15,6 +15,7 @@ define([
 		function cohortComparisonPrintFriendly(params) {
 			var self = this;
 			self.config = config;
+			self.isRaceEthnicityEnabled = config.features && config.features.enableRaceEthnicity !== false;
 			self.loading = ko.observable(true);
 			self.cohortComparison = params.cohortComparison;
 		}

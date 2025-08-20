@@ -56,8 +56,10 @@ The types of baseline covariates used to fit the propensity score model will be:
             <li data-bind="visible:cohortComparison().psDemographicsAge">Age group (5-year bands)</li>
             <li data-bind="visible:cohortComparison().psDemographicsYear">Index year</li>
             <li data-bind="visible:cohortComparison().psDemographicsMonth">Index month</li>
+            <!-- ko if: isRaceEthnicityEnabled -->
             <li data-bind="visible:cohortComparison().psDemographicsRace">Race</li>
             <li data-bind="visible:cohortComparison().psDemographicsEthnicity">Ethnicity</li>
+            <!-- /ko -->
         </ul>
     </ul>
     <ul data-bind="visible: cohortComparison().psCondition">
@@ -166,8 +168,10 @@ A multivariate <span data-bind="if: ($component.cohortComparison().psMatch() == 
             <li data-bind="visible:cohortComparison().omDemographicsAge">Age group (5-year bands)</li>
             <li data-bind="visible:cohortComparison().omDemographicsYear">Index year</li>
             <li data-bind="visible:cohortComparison().omDemographicsMonth">Index month</li>
+            <!-- ko if: isRaceEthnicityEnabled -->
             <li data-bind="visible:cohortComparison().omDemographicsRace">Race</li>
             <li data-bind="visible:cohortComparison().omDemographicsEthnicity">Ethnicity</li>
+            <!-- /ko -->
         </ul>
     </ul>
     <ul data-bind="visible: cohortComparison().omCondition">

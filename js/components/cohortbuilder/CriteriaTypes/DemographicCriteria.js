@@ -1,4 +1,4 @@
-define(['knockout', '../InputTypes/Range', 'conceptpicker/InputTypes/Concept', '../InputTypes/ConceptSetSelection'], function (ko, Range, Concept, ConceptSetSelection) {
+define(['knockout', '../InputTypes/Range', 'conceptpicker/InputTypes/Concept', '../InputTypes/ConceptSetSelection', 'appConfig'], function (ko, Range, Concept, ConceptSetSelection, config) {
 
 	function DemographicCriteria(data, conceptSets) {
 		var self = this;
@@ -11,15 +11,17 @@ define(['knockout', '../InputTypes/Range', 'conceptpicker/InputTypes/Concept', '
 		})));
 		self.GenderCS = ko.observable(data.GenderCS && new ConceptSetSelection(data.GenderCS, conceptSets));
 
-		self.Race = ko.observable(data.Race && ko.observableArray(data.Race.map(function (d) {
-			return new Concept(d);
-		})));
-		self.RaceCS = ko.observable(data.RaceCS && new ConceptSetSelection(data.RaceCS, conceptSets));
+		if (config.features && config.features.enableRaceEthnicity !== false) {
+			self.Race = ko.observable(data.Race && ko.observableArray(data.Race.map(function (d) {
+				return new Concept(d);
+			})));
+			self.RaceCS = ko.observable(data.RaceCS && new ConceptSetSelection(data.RaceCS, conceptSets));
 
-		self.Ethnicity = ko.observable(data.Ethnicity && ko.observableArray(data.Ethnicity.map(function (d) {
-			return new Concept(d);
-		})));
-		self.EthnicityCS = ko.observable(data.EthnicityCS && new ConceptSetSelection(data.EthnicityCS, conceptSets));
+			self.Ethnicity = ko.observable(data.Ethnicity && ko.observableArray(data.Ethnicity.map(function (d) {
+				return new Concept(d);
+			})));
+			self.EthnicityCS = ko.observable(data.EthnicityCS && new ConceptSetSelection(data.EthnicityCS, conceptSets));
+		}
 
 		
 		self.OccurrenceStartDate = ko.observable(data.OccurrenceStartDate && new Range(data.OccurrenceStartDate));

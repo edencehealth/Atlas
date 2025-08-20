@@ -46,6 +46,7 @@
 					</div>
 				</td>
 			</tr>
+			<!-- ko if: $component.isRaceEthnicityEnabled -->
 			<tr data-bind="if: Race() != null, visible: Race() != null">
 				<td><i data-bind="click: function() { $component.removeCriterion('Race') }, title: ko.i18n('common.remove', 'Remove')" class="fa fa-times" /></td>
 				<td>
@@ -55,6 +56,8 @@
 					</div>
 				</td>
 			</tr>
+			<!-- /ko -->
+			<!-- ko if: $component.isRaceEthnicityEnabled -->
 			<tr data-bind="if: RaceCS() != null, visible: RaceCS() != null">
 				<td><i data-bind="click: function() { $component.removeCriterion('RaceCS') }, title: ko.i18n('common.remove', 'Remove')" class="fa fa-times" /></td>
 				<td>
@@ -67,6 +70,8 @@
 					</div>
 				</td>
 			</tr>
+			<!-- /ko -->
+			<!-- ko if: $component.isRaceEthnicityEnabled -->
 			<tr data-bind="if: Ethnicity() != null, visible: Ethnicity() != null">
 				<td><i data-bind="click: function() { $component.removeCriterion('Ethnicity') }, title: ko.i18n('common.remove', 'Remove')" class="fa fa-times" /></td>
 				<td>
@@ -76,8 +81,10 @@
 					</div>
 				</td>
 			</tr>
+			<!-- /ko -->
+			<!-- ko if: $component.isRaceEthnicityEnabled -->
 			<tr data-bind="if: EthnicityCS() != null, visible: EthnicityCS() != null">
-				<td><i data-bind="click: function() { $component.removeCriterion('RaceCS') }, title: ko.i18n('common.remove', 'Remove')" class="fa fa-times" /></td>
+				<td><i data-bind="click: function() { $component.removeCriterion('EthnicityCS') }, title: ko.i18n('common.remove', 'Remove')" class="fa fa-times" /></td>
 				<td>
 					<div>
 						<span data-bind="text: ko.i18n('components.cohortCriteria.ethnicityCS', 'with ethnicity concept')"></span>
@@ -88,6 +95,7 @@
 					</div>
 				</td>
 			</tr>
+			<!-- /ko -->
 			<tr data-bind="if: OccurrenceStartDate() != null, visible: OccurrenceStartDate() != null">
 				<td>
 					<i data-bind="click: function() { $component.removeCriterion('OccurrenceStartDate') }, title: ko.i18n('common.remove', 'Remove')" class="fa fa-times" />

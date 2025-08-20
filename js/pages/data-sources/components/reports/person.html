@@ -13,7 +13,7 @@
 	</div>
 </div>
 
-<div class="col-xs-4">
+<div data-bind="css: isRaceEthnicityEnabled ? 'col-xs-4' : 'col-xs-4 col-xs-offset-4'">
 	<div class="panel panel-primary">
 		<div class="panel-heading" data-bind="text: ko.i18n('dataSources.personReport.gender', 'Gender')"></div>
 		<div class="panel-body">
@@ -25,6 +25,7 @@
 		</div>
 	</div>
 </div>
+<!-- ko if: isRaceEthnicityEnabled -->
 <div class="col-xs-4">
 	<div class="panel panel-primary">
 		<div class="panel-heading" data-bind="text: ko.i18n('dataSources.personReport.race', 'Race')"></div>
@@ -49,4 +50,5 @@
 		</div>
 	</div>
 </div>
+<!-- /ko -->
 <!--/ko-->

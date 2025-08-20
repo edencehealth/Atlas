@@ -37,6 +37,7 @@ define([
 		constructor(params) {
 			super(params);
 			this.config = config;
+			this.isRaceEthnicityEnabled = config.features && config.features.enableRaceEthnicity !== false;
 			this.refresh = ko.observable(true);
 			this.cohortCaption = ko.observable(
 				ko.unwrap(ko.i18n('cohortDefinitions.costUtilization.reportManager.reportManagerText_71', 'Click Here to Choose a Cohort')));
@@ -2076,11 +2077,14 @@ define([
 								}
 
 								let genderDonut = new atlascharts.donut();
-								let raceDonut = new atlascharts.donut();
-								let ethnicityDonut = new atlascharts.donut();
 								genderDonut.render(this.mapConceptData(data.gender), "#gender", size4.width, size4.height);
-								raceDonut.render(this.mapConceptData(data.race), "#race", size4.width, size4.height);
-								ethnicityDonut.render(this.mapConceptData(data.ethnicity), "#ethnicity", size4.width, size4.height);
+								
+								if (this.config.features && this.config.features.enableRaceEthnicity !== false) {
+									let raceDonut = new atlascharts.donut();
+									let ethnicityDonut = new atlascharts.donut();
+									raceDonut.render(this.mapConceptData(data.race), "#race", size4.width, size4.height);
+									ethnicityDonut.render(this.mapConceptData(data.ethnicity), "#ethnicity", size4.width, size4.height);
+								}
 								this.loadingReport(false);
 							}
 						});
